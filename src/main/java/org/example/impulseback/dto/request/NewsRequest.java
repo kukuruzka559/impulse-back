@@ -1,0 +1,3 @@
+package org.example.impulseback.dto.request;
+import jakarta.validation.constraints.*;
+public record NewsRequest(@NotBlank @Size(max=250) String title,@NotBlank @Size(max=10000) String content,String imageUrl){}
