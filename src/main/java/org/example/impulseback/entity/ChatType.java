@@ -1,2 +1,6 @@
 package org.example.impulseback.entity;
-public enum ChatType { PRIVATE, GROUP }
+
+public enum ChatType {
+    PRIVATE,
+    GROUP
+}
