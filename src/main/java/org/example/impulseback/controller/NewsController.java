@@ -1,5 +1,7 @@
 package org.example.impulseback.controller;
-import jakarta.servlet.http.HttpSession; import jakarta.validation.Valid; import lombok.RequiredArgsConstructor; import org.example.impulseback.dto.request.*; import org.example.impulseback.dto.response.*; import org.example.impulseback.service.NewsService; import org.springframework.data.domain.*; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpSession; import jakarta.validation.Valid; import lombok.RequiredArgsConstructor; import org.example.impulseback.dto.request.*; import org.example.impulseback.dto.response.*; import org.example.impulseback.service.NewsService; import org.springframework.data.domain.*;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/api/news") @RequiredArgsConstructor public class NewsController {
  private final NewsService service;
  @PostMapping @ResponseStatus(HttpStatus.CREATED) public NewsResponse create(@Valid @RequestBody NewsRequest r,HttpSession s){return service.create(uid(s),r);}

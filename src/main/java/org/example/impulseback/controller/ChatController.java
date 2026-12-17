@@ -1,5 +1,7 @@
 package org.example.impulseback.controller;
-import jakarta.servlet.http.HttpSession; import jakarta.validation.Valid; import lombok.RequiredArgsConstructor; import org.example.impulseback.dto.request.*; import org.example.impulseback.dto.response.*; import org.example.impulseback.service.ChatService; import org.springframework.data.domain.*; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import java.util.List;
+import jakarta.servlet.http.HttpSession; import jakarta.validation.Valid; import lombok.RequiredArgsConstructor; import org.example.impulseback.dto.request.*; import org.example.impulseback.dto.response.*; import org.example.impulseback.service.ChatService; import org.springframework.data.domain.*;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import java.util.List;
 @RestController @RequestMapping("/api/chats") @RequiredArgsConstructor public class ChatController {
  private final ChatService service;
  @GetMapping public List<ChatResponse> list(HttpSession s){return service.list(uid(s));}
