@@ -1,0 +1,16 @@
+package org.example.impulseback.controller;
+import jakarta.servlet.http.HttpSession; import jakarta.validation.Valid; import lombok.RequiredArgsConstructor; import org.example.impulseback.dto.request.*; import org.example.impulseback.dto.response.*; import org.example.impulseback.service.ChatService; import org.springframework.data.domain.*; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api/chats") @RequiredArgsConstructor public class ChatController {
+ private final ChatService service;
+ @GetMapping public List<ChatResponse> list(HttpSession s){return service.list(uid(s));}
+ @PostMapping("/private/{userId}") @ResponseStatus(HttpStatus.CREATED) public ChatResponse privateChat(@PathVariable Long userId,HttpSession s){return service.privateChat(uid(s),userId);}
+ @PostMapping("/groups") @ResponseStatus(HttpStatus.CREATED) public ChatResponse group(@Valid @RequestBody ChatRequest r,HttpSession s){return service.group(uid(s),r);}
+ @GetMapping("/{id}") public ChatResponse get(@PathVariable Long id,HttpSession s){return service.get(uid(s),id);}
+ @PostMapping("/{id}/members/{userId}") @ResponseStatus(HttpStatus.NO_CONTENT) public void add(@PathVariable Long id,@PathVariable Long userId,HttpSession s){service.addMember(uid(s),id,userId);}
+ @DeleteMapping("/{id}/members/{userId}") @ResponseStatus(HttpStatus.NO_CONTENT) public void remove(@PathVariable Long id,@PathVariable Long userId,HttpSession s){service.removeMember(uid(s),id,userId);}
+ @DeleteMapping("/{id}/members/me") @ResponseStatus(HttpStatus.NO_CONTENT) public void leave(@PathVariable Long id,HttpSession s){service.leave(uid(s),id);}
+ @GetMapping("/{id}/messages") public Page<MessageResponse> history(@PathVariable Long id,HttpSession s,@PageableDefault(size=50) Pageable p){return service.history(uid(s),id,p);}
+ @PostMapping("/{id}/messages") @ResponseStatus(HttpStatus.CREATED) public MessageResponse send(@PathVariable Long id,@Valid @RequestBody MessageRequest r,HttpSession s){return service.send(uid(s),id,r);}
+ @DeleteMapping("/messages/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void deleteMessage(@PathVariable Long id,HttpSession s){service.deleteMessage(uid(s),id);}
+ private Long uid(HttpSession s){return (Long)s.getAttribute("userId");}
+}

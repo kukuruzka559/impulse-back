@@ -22,8 +22,8 @@ public class AuthService {
   user=users.save(user); session.setAttribute("userId",user.getId()); return mapper.toResponse(user);
  }
  @Transactional(readOnly=true) public UserResponse login(LoginRequest request,HttpSession session){
-  User user=users.findByPhone(request.phone()).orElseThrow(()->new ResourceNotFoundException("Invalid phone or password"));
-  if(!encoder.matches(request.password(),user.getPasswordHash())) throw new ResourceNotFoundException("Invalid phone or password");
+  User user=users.findByPhone(request.phone()).orElse(null);
+  if(user==null||!encoder.matches(request.password(),user.getPasswordHash())) throw new org.example.impulseback.exception.UnauthorizedException("Invalid phone or password");
   session.setAttribute("userId",user.getId()); return mapper.toResponse(user);
  }
  @Transactional(readOnly=true) public UserResponse me(HttpSession session){return mapper.toResponse(users.findById((Long)session.getAttribute("userId")).orElseThrow(()->new ResourceNotFoundException("User not found")));}
