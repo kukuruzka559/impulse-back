@@ -1,0 +1,17 @@
+package org.example.impulseback.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import java.time.Instant;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+ @ExceptionHandler(ResourceNotFoundException.class) ResponseEntity<?> notFound(RuntimeException e,HttpServletRequest r){return body(404,"Not Found",e.getMessage(),r);}
+ @ExceptionHandler(ConflictException.class) ResponseEntity<?> conflict(RuntimeException e,HttpServletRequest r){return body(409,"Conflict",e.getMessage(),r);}
+ @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<?> invalid(MethodArgumentNotValidException e,HttpServletRequest r){return body(400,"Bad Request",e.getBindingResult().getFieldErrors().stream().findFirst().map(x->x.getField()+": "+x.getDefaultMessage()).orElse("Invalid request"),r);}
+ @ExceptionHandler(Exception.class) ResponseEntity<?> other(Exception e,HttpServletRequest r){return body(500,"Internal Server Error","Unexpected error",r);}
+ private ResponseEntity<?> body(int status,String error,String message,HttpServletRequest r){return ResponseEntity.status(status).body(Map.of("timestamp",Instant.now(),"status",status,"error",error,"message",message,"path",r.getRequestURI()));}
+}
