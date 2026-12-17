@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/users")
@@ -31,6 +32,11 @@ public class UserController {
     @PutMapping("/me")
     public UserResponse update(@Valid @RequestBody ProfileRequest r, HttpSession s) {
         return service.update(uid(s), r);
+    }
+
+    @PostMapping(value = "/me/avatar", consumes = "multipart/form-data")
+    public UserResponse uploadAvatar(@RequestPart("file") MultipartFile file, HttpSession s) {
+        return service.uploadAvatar(uid(s), file);
     }
 
     @GetMapping("/{id}/followers")

@@ -17,6 +17,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class EventService {
     private final EventRepository events;
     private final UserRepository users;
     private final EventMapper mapper;
+    private final FileStorageService fileStorage;
 
     @Transactional
     public EventResponse create(Long uid, EventRequest r) {
@@ -53,6 +55,13 @@ public class EventService {
         Event e = owned(uid, id);
         apply(e, r);
         return mapper.toResponse(e);
+    }
+
+    @Transactional
+    public EventResponse uploadCover(Long uid, Long id, MultipartFile file) {
+        Event event = owned(uid, id);
+        event.setImageUrl(fileStorage.storeImage(file, "events"));
+        return mapper.toResponse(event);
     }
 
     @Transactional

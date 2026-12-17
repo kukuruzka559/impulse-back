@@ -3,6 +3,7 @@ package org.example.impulseback.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -39,6 +40,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<?> invalid(MethodArgumentNotValidException e, HttpServletRequest r) {
         return body(400, "Bad Request", e.getBindingResult().getFieldErrors().stream().findFirst().map(x -> x.getField() + ": " + x.getDefaultMessage()).orElse("Invalid request"), r);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<?> uploadTooLarge(MaxUploadSizeExceededException e, HttpServletRequest r) {
+        return body(400, "Bad Request", "Uploaded file exceeds the maximum allowed size", r);
     }
 
     @ExceptionHandler(Exception.class)

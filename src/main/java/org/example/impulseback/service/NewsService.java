@@ -20,6 +20,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class NewsService {
     private final UserRepository users;
     private final CommentRepository comments;
     private final NewsLikeRepository likes;
+    private final FileStorageService fileStorage;
 
     @Transactional
     public NewsResponse create(Long uid, NewsRequest r) {
@@ -61,6 +63,13 @@ public class NewsService {
         n.setContent(r.content());
         n.setImageUrl(r.imageUrl());
         return dto(n);
+    }
+
+    @Transactional
+    public NewsResponse uploadCover(Long uid, Long id, MultipartFile file) {
+        News post = owned(uid, id);
+        post.setImageUrl(fileStorage.storeImage(file, "news"));
+        return dto(post);
     }
 
     @Transactional

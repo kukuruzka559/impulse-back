@@ -12,12 +12,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository users;
     private final UserMapper mapper;
+    private final FileStorageService fileStorage;
 
     @Transactional(readOnly = true)
     public Page<UserResponse> search(String query, Pageable p) {
@@ -40,6 +42,13 @@ public class UserService {
         u.setAvatarUrl(r.avatarUrl());
         u.setDescription(r.description());
         return mapper.toResponse(u);
+    }
+
+    @Transactional
+    public UserResponse uploadAvatar(Long id, MultipartFile file) {
+        User user = find(id);
+        user.setAvatarUrl(fileStorage.storeImage(file, "avatars"));
+        return mapper.toResponse(user);
     }
 
     @Transactional

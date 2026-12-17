@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/events")
@@ -37,6 +38,11 @@ public class EventController {
     @PutMapping("/{id}")
     public EventResponse update(@PathVariable Long id, @Valid @RequestBody EventRequest r, HttpSession s) {
         return service.update(uid(s), id, r);
+    }
+
+    @PostMapping(value = "/{id}/cover", consumes = "multipart/form-data")
+    public EventResponse uploadCover(@PathVariable Long id, @RequestPart("file") MultipartFile file, HttpSession s) {
+        return service.uploadCover(uid(s), id, file);
     }
 
     @DeleteMapping("/{id}")
