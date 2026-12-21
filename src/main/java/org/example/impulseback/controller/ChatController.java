@@ -12,7 +12,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.net.URI;
 
 import java.util.List;
 
@@ -42,6 +47,18 @@ public class ChatController {
     @GetMapping("/{id}")
     public ChatResponse get(@PathVariable Long id, HttpSession s) {
         return service.get(uid(s), id);
+    }
+
+    @GetMapping("/{id}/image")
+    public ResponseEntity<Void> image(@PathVariable Long id, HttpSession s) {
+        return ResponseEntity.status(HttpStatus.FOUND)
+                .header(HttpHeaders.LOCATION, service.getImageUrl(uid(s), id))
+                .build();
+    }
+
+    @PostMapping(value = "/{id}/image", consumes = "multipart/form-data")
+    public ChatResponse uploadImage(@PathVariable Long id, @RequestPart("file") MultipartFile file, HttpSession s) {
+        return service.uploadImage(uid(s), id, file);
     }
 
     @PostMapping("/{id}/members/{userId}")

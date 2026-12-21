@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Set;
@@ -29,6 +30,7 @@ public class ChatService {
     private final ChatMemberRepository members;
     private final MessageRepository messages;
     private final UserRepository users;
+    private final FileStorageService fileStorage;
 
     @Transactional(readOnly = true)
     public List<ChatResponse> list(Long uid) {
@@ -52,6 +54,23 @@ public class ChatService {
     @Transactional(readOnly = true)
     public ChatResponse get(Long uid, Long id) {
         return dto(memberChat(uid, id));
+    }
+
+    @Transactional(readOnly = true)
+    public String getImageUrl(Long uid, Long id) {
+        String imageUrl = memberChat(uid, id).getImageUrl();
+        if (imageUrl == null || imageUrl.isBlank())
+            throw new ResourceNotFoundException("Chat image not found");
+        return imageUrl;
+    }
+
+    @Transactional
+    public ChatResponse uploadImage(Long uid, Long id, MultipartFile file) {
+        Chat chat = memberChat(uid, id);
+        if (chat.getType() != ChatType.GROUP || !chat.getCreator().getId().equals(uid))
+            throw new ForbiddenException("Only group creator can update the chat image");
+        chat.setImageUrl(fileStorage.storeImage(file, "chats"));
+        return dto(chat);
     }
 
     @Transactional

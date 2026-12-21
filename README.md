@@ -86,6 +86,8 @@ spring.datasource.password=your_password
 | `POST /api/chats/private/{userId}` | Создать личный чат или получить существующий |
 | `POST /api/chats/groups` | Создать группу: `title`, `description`, `imageUrl`, `memberIds` |
 | `GET /api/chats/{id}` | Получить чат (только участнику) |
+| `GET /api/chats/{id}/image` | Получить изображение чата: перенаправляет на URL файла (только участнику; `404`, если изображения нет) |
+| `POST /api/chats/{id}/image` | Загрузить изображение группы (multipart поле `file`, только создателю группы; JPEG/PNG до 5 МБ) |
 | `POST /api/chats/{id}/members/{userId}` | Добавить участника группы (создателем) |
 | `DELETE /api/chats/{id}/members/{userId}` | Удалить участника группы (создателем) |
 | `DELETE /api/chats/{id}/members/me` | Выйти из группы |
