@@ -39,7 +39,11 @@ public class ChatService {
 
     @Transactional
     public ChatResponse privateChat(Long uid, Long other) {
-        if (uid.equals(other)) throw new BadRequestException("Cannot create a chat with yourself");
+        if (uid.equals(other)) {
+            for (Chat c : chats.findDistinctByMembersUserId(uid))
+                if (c.getType() == ChatType.PRIVATE && members.findByChatId(c.getId()).size() == 1) return dto(c);
+            return create(uid, ChatType.PRIVATE, null, null, null, Set.of());
+        }
         user(other);
         for (Chat c : chats.findDistinctByMembersUserId(uid))
             if (c.getType() == ChatType.PRIVATE && members.existsByChatIdAndUserId(c.getId(), other)) return dto(c);

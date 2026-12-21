@@ -83,7 +83,7 @@ spring.datasource.password=your_password
 | Метод и путь | Назначение |
 |---|---|
 | `GET /api/chats` | Чаты текущего пользователя |
-| `POST /api/chats/private/{userId}` | Создать личный чат или получить существующий |
+| `POST /api/chats/private/{userId}` | Создать личный чат или получить существующий (можно указать ID текущего пользователя, чтобы открыть чат с собой) |
 | `POST /api/chats/groups` | Создать группу: `title`, `description`, `imageUrl`, `memberIds` |
 | `GET /api/chats/{id}` | Получить чат (только участнику) |
 | `GET /api/chats/{id}/image` | Получить изображение чата: перенаправляет на URL файла (только участнику; `404`, если изображения нет) |
