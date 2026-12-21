@@ -6,12 +6,16 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(ResourceNotFoundException.class)
     ResponseEntity<?> notFound(RuntimeException e, HttpServletRequest r) {
         return body(404, "Not Found", e.getMessage(), r);
@@ -49,6 +53,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<?> other(Exception e, HttpServletRequest r) {
+        log.error("Unhandled exception while handling {} {}", r.getMethod(), r.getRequestURI(), e);
         return body(500, "Internal Server Error", "Unexpected error", r);
     }
 
