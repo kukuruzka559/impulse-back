@@ -2,6 +2,7 @@ package org.example.impulseback.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.impulseback.dto.request.ChatRequest;
+import org.example.impulseback.dto.request.ChatUpdateRequest;
 import org.example.impulseback.dto.request.MessageRequest;
 import org.example.impulseback.dto.response.ChatResponse;
 import org.example.impulseback.dto.response.MessageResponse;
@@ -60,6 +61,13 @@ public class ChatService {
         return dto(memberChat(uid, id));
     }
 
+    @Transactional
+    public ChatResponse updateGroup(Long uid, Long id, ChatUpdateRequest request) {
+        Chat chat = memberChat(uid, id);
+        manager(uid, chat);
+        chat.setTitle(request.title().trim());
+        return dto(chat);
+    }
     @Transactional(readOnly = true)
     public String getImageUrl(Long uid, Long id) {
         String imageUrl = memberChat(uid, id).getImageUrl();

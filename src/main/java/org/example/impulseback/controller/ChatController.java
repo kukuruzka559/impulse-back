@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.impulseback.dto.request.ChatRequest;
+import org.example.impulseback.dto.request.ChatUpdateRequest;
 import org.example.impulseback.dto.request.MessageRequest;
 import org.example.impulseback.dto.response.ChatResponse;
 import org.example.impulseback.dto.response.MessageResponse;
@@ -49,6 +50,10 @@ public class ChatController {
         return service.get(uid(s), id);
     }
 
+    @PutMapping("/{id}")
+    public ChatResponse updateGroup(@PathVariable Long id, @Valid @RequestBody ChatUpdateRequest request, HttpSession s) {
+        return service.updateGroup(uid(s), id, request);
+    }
     @GetMapping("/{id}/image")
     public ResponseEntity<Void> image(@PathVariable Long id, HttpSession s) {
         return ResponseEntity.status(HttpStatus.FOUND)
